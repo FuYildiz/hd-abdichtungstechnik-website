@@ -1527,3 +1527,61 @@ main,
   .tool { flex: 0 0 44%; min-width: 0; scroll-snap-align: start; }
   .tool h3 { overflow-wrap: anywhere; hyphens: auto; }
 }
+
+/* ————— Hero-Inhalt: zweispaltig, links Botschaft, rechts Fakten ————— */
+#hero-content .container.hero-split {
+  max-width: var(--max-width);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+.hero-split .hero-copy {
+  align-items: flex-start;
+  text-align: left;
+  max-width: none;
+  margin: 0;
+}
+.hero-split .hero-copy h1 {
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 14ch;
+}
+.hero-split .hero-copy .lead {
+  margin-top: 1.75rem;
+  font-size: 1.1rem;
+  max-width: 46ch;
+}
+.hero-split .hero-actions {
+  justify-content: flex-start;
+  margin-top: 2.5rem;
+}
+.hero-facts {
+  border-top: 1px solid var(--gray-200);
+  animation: fade-up 0.6s ease 0.35s backwards;
+}
+.hero-facts > div {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.hero-facts dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-bottom: 4px;
+}
+.hero-facts dd {
+  font-size: 1rem;
+  color: var(--black);
+}
+@media (max-width: 900px) {
+  #hero-content .container.hero-split {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-facts { animation: none; }
+}
