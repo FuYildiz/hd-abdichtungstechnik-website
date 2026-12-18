@@ -14,12 +14,13 @@
 /images/*
   Cache-Control: public, max-age=2592000
 
-# CSS/JS haben keinen Hash im Dateinamen: kurz cachen, im Hintergrund erneuern.
+# CSS/JS haben keinen Hash im Dateinamen: bei jedem Aufruf kurz nachfragen,
+# ob es eine neue Version gibt (kostet kaum etwas, verhindert altes Design nach Updates).
 /styles.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: no-cache
 
 /script.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: no-cache
 
 # Admin-Bereich nie cachen und nicht indexieren.
 /admin/*
