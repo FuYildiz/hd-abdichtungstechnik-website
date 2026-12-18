@@ -1585,3 +1585,77 @@ main,
 @media (prefers-reduced-motion: reduce) {
   .hero-facts { animation: none; }
 }
+
+/* ————— Handy-Feinschliff (Check 18.12.2026) ————— */
+@media (max-width: 820px) {
+  /* Menü-Knopf groß genug zum Tippen (mind. 44 px) */
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+  }
+  .nav-toggle span {
+    width: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Kontakt: Überschrift nicht im dunklen Verlauf verstecken */
+  .section-contact {
+    padding-top: 150px;
+  }
+  .contact-direct a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+
+  /* Ablauf: kompakte Zeilen statt hoher Kästen */
+  .steps {
+    gap: 0;
+    border-top: 1px solid var(--gray-200);
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    align-items: start;
+    padding: 18px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--gray-200);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .steps li:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .steps li .step-index {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .steps li h3 {
+    margin: 2px 0 0.2rem;
+  }
+
+  /* Bewertungen: seitlich wischen statt acht Karten untereinander */
+  .testimonials {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .testimonials::-webkit-scrollbar { display: none; }
+  .testimonial {
+    flex: 0 0 85%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 820px) {
+  .site-nav.nav-simple a {
+    padding: 12px 0;
+  }
+}
