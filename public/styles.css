@@ -1334,3 +1334,131 @@ main,
     margin-bottom: 2rem;
   }
 }
+
+/* ————— Leistungen als nummerierte Liste mit Foto ————— */
+.services {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.service-list {
+  list-style: none;
+  border-top: 1px solid var(--gray-200);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--gray-200);
+  cursor: default;
+  outline: none;
+  transition: padding-left 0.3s var(--ease);
+}
+
+.service-num {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--gray-400);
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
+}
+
+.service-text h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+}
+
+.service-text p {
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  max-width: 48ch;
+}
+
+.service-row.is-active,
+.service-row:focus-visible {
+  padding-left: 10px;
+}
+
+.service-row.is-active .service-num,
+.service-row:focus-visible .service-num {
+  color: var(--black);
+}
+
+.service-photo {
+  position: sticky;
+  top: 110px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--gray-100);
+}
+
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.35s ease, transform 0.6s var(--ease);
+}
+
+.service-photo img.is-fading {
+  opacity: 0;
+  transform: scale(1.02);
+}
+
+@media (max-width: 820px) {
+  .services {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .service-photo {
+    display: none;
+  }
+  .service-row {
+    grid-template-columns: 36px 1fr;
+  }
+  .service-row.is-active {
+    padding-left: 0;
+  }
+  .service-row.is-active .service-num {
+    color: var(--gray-400);
+  }
+}
+
+/* ————— Werte ohne Kästen ————— */
+.principles {
+  flex-direction: row;
+  gap: 32px;
+  border-top: 1px solid var(--gray-200);
+  padding-top: 28px;
+}
+
+.principles li {
+  flex: 1;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-size: 0.9rem;
+}
+
+.principles strong {
+  display: block;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+}
+
+@media (max-width: 600px) {
+  .principles {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

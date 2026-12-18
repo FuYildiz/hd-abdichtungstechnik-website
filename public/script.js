@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Scroll-Reveal: Inhalte gleiten beim Scrollen sanft ein
   const targets = document.querySelectorAll(
-    ".grid .card, .steps li, .faq details, .split-body, .contact-layout, " +
+    ".grid .card, .service-row, .steps li, .faq details, .split-body, .contact-layout, " +
     ".section:not(.hero-content) > .container > .eyebrow, " +
     ".section:not(.hero-content) > .container > h2, " +
     ".section:not(.hero-content) > .container > .section-intro"
@@ -56,6 +56,33 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     targets.forEach((el) => observer.observe(el));
+  }
+
+
+  // Leistungen: Foto rechts wechselt je nach Zeile (Hover oder Tastatur)
+  const servicePhoto = document.querySelector(".service-photo img");
+  const serviceRows = document.querySelectorAll(".service-row");
+  if (servicePhoto && serviceRows.length) {
+    let current = servicePhoto.getAttribute("src");
+    const show = (row) => {
+      serviceRows.forEach((r) => r.classList.toggle("is-active", r === row));
+      const next = row.dataset.img;
+      if (!next || next === current) return;
+      current = next;
+      servicePhoto.classList.add("is-fading");
+      setTimeout(() => {
+        servicePhoto.src = next;
+        servicePhoto.classList.remove("is-fading");
+      }, 200);
+    };
+    serviceRows.forEach((row) => {
+      row.addEventListener("mouseenter", () => show(row));
+      row.addEventListener("focus", () => show(row));
+    });
+    serviceRows.forEach((row) => {
+      const img = new Image();
+      img.src = row.dataset.img;
+    });
   }
 
   // Einblicke-Galerie: läuft von selbst durch, pausiert bei Hover/Touch,
