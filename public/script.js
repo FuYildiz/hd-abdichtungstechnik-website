@@ -59,31 +59,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  // Leistungen: Foto rechts wechselt je nach Zeile (Hover oder Tastatur)
-  const servicePhoto = document.querySelector(".service-photo img");
-  const serviceRows = document.querySelectorAll(".service-row");
-  if (servicePhoto && serviceRows.length) {
-    let current = servicePhoto.getAttribute("src");
+  // Leistungen und Materialien: Foto wechselt je nach Zeile (Hover oder Tastatur)
+  document.querySelectorAll(".services").forEach((block) => {
+    const photo = block.querySelector(".service-photo img");
+    const rows = block.querySelectorAll(".service-row");
+    if (!photo || !rows.length) return;
+    let current = photo.getAttribute("src");
     const show = (row) => {
-      serviceRows.forEach((r) => r.classList.toggle("is-active", r === row));
+      rows.forEach((r) => r.classList.toggle("is-active", r === row));
       const next = row.dataset.img;
       if (!next || next === current) return;
       current = next;
-      servicePhoto.classList.add("is-fading");
+      photo.classList.add("is-fading");
       setTimeout(() => {
-        servicePhoto.src = next;
-        servicePhoto.classList.remove("is-fading");
+        photo.src = next;
+        photo.classList.remove("is-fading");
       }, 200);
     };
-    serviceRows.forEach((row) => {
+    rows.forEach((row) => {
       row.addEventListener("mouseenter", () => show(row));
       row.addEventListener("focus", () => show(row));
-    });
-    serviceRows.forEach((row) => {
       const img = new Image();
       img.src = row.dataset.img;
     });
-  }
+  });
 
   // Einblicke-Galerie: läuft von selbst durch, pausiert bei Hover/Touch,
   // lässt sich währenddessen aber weiterhin manuell verschieben (Wischen,
